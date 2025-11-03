@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macam-Macam Warna</title>
+  <style>
+    /* ====== Gaya Umum ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4f7, #e0e7ef);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background: #4e73df;
+      color: white;
+      width: 100%;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2em;
+    }
+
+    main {
+      max-width: 900px;
+      width: 90%;
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .color-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      background: white;
+    }
+
+    .color-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .color-preview {
+      height: 150px;
+    }
+
+    .color-info {
+      padding: 15px;
+    }
+
+    .color-info h2 {
+      margin-bottom: 10px;
+      font-size: 1.3em;
+      color: #333;
+    }
+
+    .color-info p {
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    /* Tombol filter */
+    #filterContainer {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button.filter-btn {
+      background: #4e73df;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button.filter-btn:hover {
+      background: #2e59d9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌈 Macam-Macam Warna dan Penjelasannya</h1>
+  </header>
+
+  <div id="filterContainer">
+    <button class="filter-btn" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="hangat">Warna Hangat</button>
+    <button class="filter-btn" data-filter="dingin">Warna Dingin</button>
+  </div>
+
+  <main id="colorContainer"></main>
+
+  <footer>
+    Dibuat dengan ❤️ oleh kamu — © 2025
+  </footer>
+
+  <script>
+    const colors = [
+      {
+        name: "Merah",
+        hex: "#FF0000",
+        description: "Warna yang melambangkan keberanian, semangat, dan energi.",
+        type: "hangat"
+      },
+      {
+        name: "Kuning",
+        hex: "#FFD700",
+        description: "Melambangkan keceriaan, kebahagiaan, dan optimisme.",
+        type: "hangat"
+      },
+      {
+        name: "Oranye",
+        hex: "#FFA500",
+        description: "Gabungan antara merah dan kuning, menandakan antusiasme dan kreativitas.",
+        type: "hangat"
+      },
+      {
+        name: "Biru",
+        hex: "#1E90FF",
+        description: "Warna yang menenangkan, melambangkan kedamaian dan kepercayaan.",
+        type: "dingin"
+      },
+      {
+        name: "Hijau",
+        hex: "#32CD32",
+        description: "Simbol keseimbangan, kesegaran, dan pertumbuhan.",
+        type: "dingin"
+      },
+      {
+        name: "Ungu",
+        hex: "#800080",
+        description: "Melambangkan kemewahan, kreativitas, dan misteri.",
+        type: "dingin"
+      },
+      {
+        name: "Merah Muda",
+        hex: "#FFB6C1",
+        description: "Warna lembut yang menandakan kasih sayang dan kelembutan.",
+        type: "hangat"
+      },
+      {
+        name: "Biru Laut",
+        hex: "#0077BE",
+        description: "Warna laut yang dalam dan menenangkan, menggambarkan ketenangan batin.",
+        type: "dingin"
+      }
+    ];
+
+    const container = document.getElementById("colorContainer");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderColors(filter) {
+      container.innerHTML = "";
+      const filtered = filter === "all" ? colors : colors.filter(c => c.type === filter);
+      filtered.forEach(color => {
+        const card = document.createElement("div");
+        card.classList.add("color-card");
+        card.innerHTML = `
+          <div class="color-preview" style="background:${color.hex}"></div>
+          <div class="color-info">
+            <h2>${color.name}</h2>
+            <p>${color.description}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        renderColors(btn.dataset.filter);
+      });
+    });
+
+    // Tampilkan semua warna saat pertama kali dibuka
+    renderColors("all");
+  </script>
+</body>
+  </html>
